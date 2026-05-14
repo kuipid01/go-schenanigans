@@ -14,20 +14,36 @@ type NoteHandler struct {
 	Repo repository.NoteRepo
 }
 
+type createNoteRequest struct {
+	Title       string  `json:"title"`
+	Content     string  `json:"content"`
+	Completed   bool    `json:"completed"`
+	CompletedAt bool    `json:"completed_at"`
+	FileSrc     *string `json:"file"`
+	FileType    string  `json:"file_type"`
+}
+
 func NewNoteHandler(repo *repository.NoteRepo) *NoteHandler {
 	return &NoteHandler{
 		*repo,
 	}
 }
 func (handler *NoteHandler) AddNote(c fiber.Ctx) error {
-	var note models.Note
+	var payload createNoteRequest
 	body := c.Body()
-	err := json.Unmarshal(body, &note)
+	err := json.Unmarshal(body, &payload)
 	if err != nil {
 		return c.JSON(fiber.Map{
 			"success": false,
 			"message": err.Error(),
 		})
+	}
+	note := models.Note{
+		Title:     payload.Title,
+		Content:   payload.Content,
+		Completed: payload.Completed,
+		FileSrc:   payload.FileSrc,
+		FileType:  payload.FileType,
 	}
 	err = handler.Repo.AddNote(&note)
 	if err != nil {

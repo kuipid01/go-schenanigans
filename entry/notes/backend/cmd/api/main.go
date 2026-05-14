@@ -2,8 +2,10 @@ package main
 
 import (
 	"log"
+	"os"
 
 	"github.com/gofiber/fiber/v3"
+	"github.com/gofiber/fiber/v3/middleware/cors"
 	"github.com/kuipdi01/internals/repository"
 	"github.com/kuipdi01/internals/routes"
 	"github.com/kuipdi01/internals/services"
@@ -16,11 +18,19 @@ func main() {
 		ServerHeader:  "Fiber",
 		AppName:       "Kuipid Tuts AWS v1.0.1",
 	})
+	app.Use(cors.New())
+
 	err, db := services.InitDb()
 	if err != nil {
 		log.Fatal("we couldnmt intialize database")
 	}
 	noterepo := repository.NewNoteRepository(db)
 	routes.Setup(app, noterepo)
-	log.Fatal(app.Listen(":3500"))
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "3000"
+	}
+
+	log.Fatal(app.Listen(":" + port))
 }
