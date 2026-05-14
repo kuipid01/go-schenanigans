@@ -29,7 +29,7 @@ func main() {
 
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "3000"
+		port = "1000"
 	}
 
 	log.Fatal(app.Listen(":" + port))

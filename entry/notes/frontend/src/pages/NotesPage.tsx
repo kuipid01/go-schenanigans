@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AlertCircle, CheckCircle2, FileText, Plus, RefreshCw } from 'lucide-react'
 import { EmptyState } from '../components/EmptyState'
 import { Loader } from '../components/Loader'
 import { NoteCard } from '../components/NoteCard'
@@ -42,24 +43,58 @@ export function NotesPage() {
     }
   }
 
+  const completedCount = notes.filter((note) => note.completed).length
+  const openCount = notes.length - completedCount
+
   return (
-    <section className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <section className="space-y-7">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-950">All notes</h1>
-          <p className="mt-1 text-sm text-slate-600">Create, inspect, and delete backend notes.</p>
+          <p className="text-sm font-medium text-indigo-700">Workspace</p>
+          <h1 className="mt-2 text-3xl font-semibold text-slate-950">Notes</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+            A tidy command center for the notes flowing through your Go Fiber API.
+          </p>
         </div>
         <Link
           to="/create"
-          className="inline-flex w-fit rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+          className="inline-flex w-fit items-center gap-2 rounded-md bg-slate-950 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-slate-800"
         >
+          <Plus size={16} />
           Create Note
         </Link>
       </div>
 
+      {!isLoading && notes.length > 0 ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-slate-600">Total</p>
+              <FileText size={18} className="text-indigo-600" />
+            </div>
+            <p className="mt-3 text-2xl font-semibold text-slate-950">{notes.length}</p>
+          </div>
+          <div className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-slate-600">Open</p>
+              <RefreshCw size={18} className="text-amber-600" />
+            </div>
+            <p className="mt-3 text-2xl font-semibold text-slate-950">{openCount}</p>
+          </div>
+          <div className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-slate-600">Completed</p>
+              <CheckCircle2 size={18} className="text-emerald-600" />
+            </div>
+            <p className="mt-3 text-2xl font-semibold text-slate-950">{completedCount}</p>
+          </div>
+        </div>
+      ) : null}
+
       {error ? (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error}
+        <div className="flex items-center gap-3 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 shadow-sm">
+          <AlertCircle size={18} />
+          <span>{error}</span>
         </div>
       ) : null}
 
@@ -68,7 +103,7 @@ export function NotesPage() {
       {!isLoading && notes.length === 0 ? <EmptyState /> : null}
 
       {!isLoading && notes.length > 0 ? (
-        <div className="grid gap-4">
+        <div className="grid gap-4 lg:grid-cols-2">
           {notes.map((note) => (
             <NoteCard
               key={note.id}

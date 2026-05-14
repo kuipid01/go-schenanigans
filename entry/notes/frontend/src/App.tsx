@@ -8,7 +8,7 @@ export function App() {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
         <Routes>
           <Route path="/" element={<NotesPage />} />
           <Route path="/create" element={<CreateNotePage />} />

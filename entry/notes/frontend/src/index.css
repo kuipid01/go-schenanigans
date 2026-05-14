@@ -5,6 +5,15 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #f8fafc;
+  background:
+    linear-gradient(180deg, rgba(241, 245, 249, 0.92) 0%, rgba(248, 250, 252, 1) 340px),
+    #f8fafc;
   color: #0f172a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #c7d2fe;
+  color: #111827;
 }
